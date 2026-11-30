@@ -20,6 +20,7 @@ function varargout = process_split_raw_file( varargin )
 % =============================================================================@
 %
 % Authors: Martin Cousineau, Marc Lalancette, 2018
+%          Raymundo Cassani, 2026
 
 eval(macro_method);
 end
@@ -30,7 +31,7 @@ function sProcess = GetDescription() %#ok<DEFNU>
     % Description the process
     sProcess.Comment     = 'Split raw file';
     sProcess.Description = 'https://neuroimage.usc.edu/brainstorm/Tutorials/HeadMotion#Split_the_recording';
-    sProcess.Category    = 'Custom';
+    sProcess.Category    = 'File';
     sProcess.SubGroup    = {'Import', 'Import recordings'};
     sProcess.Index       = 70;
     sProcess.Description = '';
