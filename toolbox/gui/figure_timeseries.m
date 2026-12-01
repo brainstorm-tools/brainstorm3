@@ -2770,9 +2770,9 @@ function [F, TsInfo, Std] = GetFigureData(iDS, iFig)
         return;
     end
     % Check for NaN: Remove them and display warning
-    if (nnz(isnan(Fall)) > 0)
-        disp('BST> Error: Matrix F contains NaN values, replacing them with zeros. Please check your data files.');
-        Fall(isnan(Fall)) = 0;
+    if (nnz(isnan(Fall)  | isinf(Fall)) > 0)
+        disp('BST> Error: Matrix F contains NaN or Inf values, replacing them with zeros. Please check your data files.');
+        Fall(isnan(Fall) | isinf(Fall)) = 0;
     end
     
     % ===== APPLY MONTAGE =====
