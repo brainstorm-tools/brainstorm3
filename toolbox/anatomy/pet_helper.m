@@ -438,7 +438,32 @@ function DisplayStoredMetadata(PetFile)
             'or no BIDS JSON / usable header was found at import.'], 'PET information');
         return
     end
-    java_dialog('msgbox', PetInfoHtml(w.Header.Pet), 'PET information');
+    % HTML pane with the message
+    InterfaceScaling = bst_get('InterfaceScaling');
+    % Check that panel preferred size is taller than 600px
+    MAX_HEIGHT = round(600 * InterfaceScaling / 100);
+    jHtml = java_create('javax.swing.JEditorPane', 'Ljava.lang.String;Ljava.lang.String;', 'text/html', PetInfoHtml(w.Header.Pet));
+    jHtml.setEditable(0);
+    jHtml.setOpaque(0);
+    prefSize = jHtml.getPreferredSize();
+    % Scroll pane: fixed size, vertical scrolling only
+    jScroll = java_create('javax.swing.JScrollPane', 'Ljava.awt.Component;', jHtml);
+    jScroll.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+    jScroll.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+    jScroll.getViewport().setOpaque(0);
+    jScroll.setOpaque(0);
+    % Scroll pane: scrollbar only beyond MAX_HEIGHT
+    if (prefSize.height > MAX_HEIGHT)
+        sbWidth = jScroll.getVerticalScrollBar().getPreferredSize().width;
+        jScroll.setPreferredSize(java.awt.Dimension(prefSize.width + sbWidth, MAX_HEIGHT));
+    else
+        jScroll.setPreferredSize(java.awt.Dimension(prefSize.width, prefSize.height));
+    end
+    % Option pane with the scroll pane as message
+    optionPane = java_create('javax.swing.JOptionPane', 'Ljava.lang.Object;I', jScroll, javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    dialog = optionPane.createDialog(bst_get('BstFrame'), 'PET information');
+    java_call(dialog, 'setModal',   'Z', 0);
+    java_call(dialog, 'setVisible', 'Z', 1);
 end
 
 function str = PetInfoHtml(PET)
