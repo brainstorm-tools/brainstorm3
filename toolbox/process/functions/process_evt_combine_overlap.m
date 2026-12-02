@@ -1,7 +1,7 @@
-function varargout = process_evt_nested( varargin )
-% process_evt_nested: Combine events by time overlap.
+function varargout = process_evt_combine_overlap( varargin )
+% process_evt_combine_overlap: Combine events by time overlap.
 %
-% USAGE:  OutputFiles = process_evt_nested('Run', sProcess, sInputs)
+% USAGE:  OutputFiles = process_evt_combine_overlap('Run', sProcess, sInputs)
 
 % @=============================================================================
 % This function is part of the Brainstorm software:
@@ -29,7 +29,7 @@ end
 
 
 %% ===== GET DESCRIPTION =====
-function sProcess = GetDescription() 
+function sProcess = GetDescription()
     % Description the process
     sProcess.Comment     = 'Combine events by time overlap';
     sProcess.Category    = 'File';
@@ -146,7 +146,7 @@ function OutputFiles = Run(sProcess, sInput)
     if ~isempty(missing_events)
         bst_report('Warning', sProcess, sInput, sprintf('The following events were not found in the file: %s.', strjoin(missing_events, ', ')));
     end
-    
+
     % Create binary mask for the nesting events (B)
     mask = Event2Mask(sFile.Time, sNestingEvents);
     for iEvent = 1:length(sNestedEvents)
@@ -249,18 +249,18 @@ function newEvents = ClassifyEvent(Time, sNestedEvent, mask, sNestingEvents, par
 % out        |--------------------|     |----------|                    B
 % inp               *    *            *         *                       A
 % inx             |----------|        |-----|          |---------|      A
-% 
+%
 % ^  = Intersection (inside)
 % -  = Differences  (outside)
 % _T = partial_nesting = split
 % _F = partial_nesting = ignore
-% 
-% So the resulting events would be 
+%
+% So the resulting events would be:
 % inp^out           *    *                      *
-% inx^out_T       |----------|          |---|          
+% inx^out_T       |----------|          |---|
 % inx^out_F       |----------|
-% 
-% inp-out                             *          
+%
+% inp-out                             *
 % inx-out_T                           |-|              |---------|
 % inx-out_F                                            |---------|
 
