@@ -78,6 +78,7 @@ if ischar(tutorialNames)
                          'tutorial_yokogawa', ...
                          'tutorial_seizure_fingerprinting', ...
                          'tutorial_decoding', ...
+                         'tutorial_pet_processing', ...
                         };
     else
         tutorialNames = {tutorialNames};
@@ -279,6 +280,13 @@ for iTutorial = 1 : length(tutorialNames)
             if exist(dataFile, 'file')
                 bst_unzip(dataFile, dataDir);
                 tutorial_decoding(dataDir);
+            end
+
+        case 'tutorial_pet_processing'
+            dataFile = get_tutorial_data(dataDir, 'tutorial_pet_processing.zip', bstUser, bstPwd);
+            if exist(dataFile, 'file')
+                bst_unzip(dataFile, dataDir);
+                tutorial_pet_processing(dataDir);
             end
     end
 
