@@ -44,7 +44,7 @@ function sProcess = GetDescription()
 
     % Event operation
     sProcess.options.label1.Comment = ['<HTML><B>Operation</B><BR>', ...
-                                       '<FONT color=#7F7F7F>Find occurrences of events <B>A</B>, with respect to events <B>B</B> (extended event)</FONT>' ...
+                                       '<FONT color=#7F7F7F>Find occurrences of events <B>A</B>, with respect to events <B>B</B></FONT>' ...
                                        '</HTML>'];
     sProcess.options.label1.Type    = 'label';
 
@@ -145,16 +145,6 @@ function OutputFiles = Run(sProcess, sInput)
     end
     if ~isempty(missing_events)
         bst_report('Warning', sProcess, sInput, sprintf('The following events were not found in the file: %s.', strjoin(missing_events, ', ')));
-    end
-    
-    % Nesting events must be extended
-    isExtended = IsExtendedEvent(sNestingEvents);
-    if ~all(isExtended)
-        bst_report('Error', sProcess, sInput, ...
-                   sprintf('All nesting events must be extended events. The following events are simple events %s', ...
-                           strjoin({sNestingEvents(~isExtended).label}, ', ')));
-        OutputFiles = {};
-        return;
     end
     
     % Create binary mask for the nesting events
