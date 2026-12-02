@@ -1375,18 +1375,26 @@ switch (lower(action))
             case {'noisecov', 'ndatacov'}
                 if (length(bstNodes) == 1)
                     % Get modalities for first selected file
-                    AllMod = intersect(bst_get('ChannelModalities', filenameRelative), {'MEG', 'MEG MAG', 'MEG GRAD', 'EEG', 'SEEG', 'ECOG'});
-                    % Display as image
-                    if (length(AllMod) == 1)
-                        gui_component('MenuItem', jPopup, [], 'Display as image', IconLoader.ICON_NOISECOV, [], @(h,ev)view_noisecov(filenameRelative));
-                    elseif (length(AllMod) > 1)
-                        % All sensors
-                        jMenuDisplay = gui_component('Menu', jPopup, [], 'Display as image', IconLoader.ICON_NOISECOV, [], []);
-                        gui_component('MenuItem', jMenuDisplay, [], 'All sensors', IconLoader.ICON_NOISECOV, [], @(h,ev)view_noisecov(filenameRelative));
-                        AddSeparator(jMenuDisplay);
-                        % Each sensor type independently
-                        for i = 1:length(AllMod)
-                            gui_component('MenuItem', jMenuDisplay, [], AllMod{i}, IconLoader.ICON_NOISECOV, [], @(h,ev)view_noisecov(filenameRelative, AllMod{i}));
+                    AllMod = intersect(bst_get('ChannelModalities', filenameRelative), {'MEG', 'MEG MAG', 'MEG GRAD', 'EEG', 'SEEG', 'ECOG', 'NIRS'});
+                    FigureTypes = {'image', 'imagereg'};
+                    for iFigureType = 1 : length(FigureTypes)
+                        FigureType = FigureTypes{iFigureType};
+                        suffix = '';
+                        if strcmpi(FigureType, 'imagereg')
+                            suffix = ' (interactive)';
+                        end
+                        % Display as image
+                        if (length(AllMod) == 1)
+                            gui_component('MenuItem', jPopup, [], ['Display as image' suffix], IconLoader.ICON_NOISECOV, [], @(h,ev)view_noisecov(filenameRelative, [], FigureType));
+                        elseif (length(AllMod) > 1)
+                            % All sensors
+                            jMenuDisplay = gui_component('Menu', jPopup, [], ['Display as image' suffix], IconLoader.ICON_NOISECOV, [], []);
+                            gui_component('MenuItem', jMenuDisplay, [], ['All sensors' suffix], IconLoader.ICON_NOISECOV, [], @(h,ev)view_noisecov(filenameRelative, [], FigureType));
+                            AddSeparator(jMenuDisplay);
+                            % Each sensor type independently
+                            for i = 1:length(AllMod)
+                                gui_component('MenuItem', jMenuDisplay, [], [AllMod{i}, suffix], IconLoader.ICON_NOISECOV, [], @(h,ev)view_noisecov(filenameRelative, AllMod{i}, FigureType));
+                            end
                         end
                     end
                     % Apply 

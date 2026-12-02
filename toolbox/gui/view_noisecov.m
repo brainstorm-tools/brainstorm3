@@ -1,4 +1,4 @@
-function hFig = view_noisecov( NoiseCovFile, Modality )
+function [hFig, iDS, iFig] = view_noisecov( NoiseCovFile, Modality, FigureType, hFig )
 % VIEW_NOISECOV: View the noise covariance matrix as an image, normalized for each sensor type independently
 
 % @=============================================================================
@@ -24,6 +24,12 @@ function hFig = view_noisecov( NoiseCovFile, Modality )
 % Parse inputs
 if (nargin < 2) || isempty(Modality)
     Modality = [];
+end
+if (nargin < 3) || isempty(FigureType)
+    FigureType = 'image';
+end
+if (nargin < 4) || isempty(hFig) || isequal(hFig,0) || isequal(hFig,'NewFigure')
+    hFig = [];
 end
 
 % Get study for this file
@@ -55,9 +61,26 @@ else
     NoiseCov = NoiseCov(iChan,iChan) ./ maxMod;
 end
 
-% Display as image
-hFig = view_image(NoiseCov, 'jet');
+switch FigureType
+    case 'image'
+        % Display as image
+        hFig = view_image(NoiseCov, 'jet');
+        iDS = [];
+        iFig = [];
 
+    case 'imagereg'
+        % Display are registered image (with channel names)
+        [hFig, iDS, iFig] = view_image_reg(NoiseCov, ...
+                                           {{ChannelMat.Channel.Name}, {ChannelMat.Channel.Name}, [], []},...
+                                           [1,2], ...
+                                           {'', ''}, ...
+                                           NoiseCovFile, ...
+                                           [], ...
+                                           [], ...
+                                           1,...
+                                           '',...
+                                           '');
+end
 
 
 
