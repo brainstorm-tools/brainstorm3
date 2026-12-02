@@ -1,5 +1,5 @@
 function varargout = process_evt_nested( varargin )
-% process_evt_nested: Combine nested events based on the nesting events.
+% process_evt_nested: Combine events by time overlap.
 %
 % USAGE:  OutputFiles = process_evt_nested('Run', sProcess, sInputs)
 
@@ -96,8 +96,8 @@ function OutputFiles = Run(sProcess, sInput)
 
     % ===== GET OPTIONS =====
     % Combination string
-    nestedEventNames  = cellfun(@(x) strtrim(x), strsplit(sProcess.options.nested.Value, ','),  'UniformOutput',  false);
-    nestingEventNames = cellfun(@(x) strtrim(x), strsplit(sProcess.options.nesting.Value, ','), 'UniformOutput',  false);
+    nestedEventNames  = cellfun(@(x) strtrim(x), strsplit(sProcess.options.nested.Value, ','),  'UniformOutput',  false); % A
+    nestingEventNames = cellfun(@(x) strtrim(x), strsplit(sProcess.options.nesting.Value, ','), 'UniformOutput',  false); % B
 
     if isempty(nestedEventNames) || isempty(nestingEventNames)
         bst_report('Warning', sProcess, sInput, 'No events to combine. Skipping file...');
@@ -147,7 +147,7 @@ function OutputFiles = Run(sProcess, sInput)
         bst_report('Warning', sProcess, sInput, sprintf('The following events were not found in the file: %s.', strjoin(missing_events, ', ')));
     end
     
-    % Create binary mask for the nesting events
+    % Create binary mask for the nesting events (B)
     mask = Event2Mask(sFile.Time, sNestingEvents);
     for iEvent = 1:length(sNestedEvents)
         newEvents = ClassifyEvent(sFile.Time, sNestedEvents(iEvent), mask, sNestingEvents, partial_nesting, method);    
@@ -196,7 +196,6 @@ function mask = Event2Mask(Time, sEvents)
             else
                 [~, idx_time] = min(abs(Time - sEvents(iEvt).times(1, iTime)));
             end
-
             mask(iEvt, idx_time) = 1;
         end
     end
@@ -245,12 +244,14 @@ function newEvents = ClassifyEvent(Time, sNestedEvent, mask, sNestingEvents, par
 % Perform the operation ('method') between the sNestedEvent occurrences and sNestingEvents
 %
 % Example:
-% out        |--------------------|     |----------| 
-% inp               *    *            *         *
-% inx             |----------|        |-----|          |---------|
+% EvtName                                                               ProcessInput
+%
+% out        |--------------------|     |----------|                    B
+% inp               *    *            *         *                       A
+% inx             |----------|        |-----|          |---------|      A
 % 
-% ^  = Intersection
-% -  = Differences
+% ^  = Intersection (inside)
+% -  = Differences  (outside)
 % _T = partial_nesting = split
 % _F = partial_nesting = ignore
 % 
