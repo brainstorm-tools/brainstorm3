@@ -1,3 +1,14 @@
+November 2026
+- Events: Add 'value' to event names from BIDS only when value is informative
+- Events: Support HED annotations from 'value' column in BIDS events
+- iEEG: Add Alcis SEEG electrode models
+- iEEG: Allow editing electrodes/contacts in folders other than Implantation
+- IO: Fix optode names when reading SNIRF files from multiple Artinis devices
+- NIRS: Support for volume head models computed with NIRSTORM
+- PET: Store PET metadata (tracer, timing, scanner) within imported PET volumes
+- PET: Partial volume correction (GTM, Muller-Gartner) and robust SUVR reference
+- Viz: Display matrix files with tabular data as tables
+--------------------------------------------------------------
 October 2026
 - GUI: Refactor GUI elements for Matlab >= 2026b
 - Container: Better support in standalone version
