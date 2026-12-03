@@ -592,6 +592,9 @@ function FigureMouseUpCallback(hFig, varargin)
     end
     Figure = GlobalData.DataSet(iDS).Figure(iFig);
     % Update figure selection
+    if isappdata(hFig, 'Timefreq') && ~isempty(getappdata(hFig, 'Timefreq'))
+        bst_figures('SetCurrentFigure', hFig, 'TF');
+    end
     if strcmpi(Figure.Id.Type, '3DViz')
         bst_figures('SetCurrentFigure', hFig, '3D');
     elseif ismember(Figure.Id.SubType, {'3DSensorCap', '3DElectrodes', '3DOptodes'})
@@ -599,9 +602,6 @@ function FigureMouseUpCallback(hFig, varargin)
         bst_figures('SetCurrentFigure', hFig, '2D');
     else
         bst_figures('SetCurrentFigure', hFig, '2D');
-    end
-    if isappdata(hFig, 'Timefreq') && ~isempty(getappdata(hFig, 'Timefreq'))
-        bst_figures('SetCurrentFigure', hFig, 'TF');
     end
     % Check if clicked object is still available
     if ~isempty(clickObject) && ~ishandle(clickObject)

@@ -1769,10 +1769,10 @@ function MouseButtonUp_Callback(hFig, varargin)
         end
     end
     % Set figure as current figure
-    bst_figures('SetCurrentFigure', hFig, '3D');
     if isappdata(hFig, 'Timefreq') && ~isempty(getappdata(hFig, 'Timefreq'))
         bst_figures('SetCurrentFigure', hFig, 'TF');
     end
+    bst_figures('SetCurrentFigure', hFig, '3D');
     
     % Remove mouse callbacks appdata
     if isappdata(hFig, 'clickPositionFigure')

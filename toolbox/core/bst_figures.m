@@ -1098,6 +1098,8 @@ function SetCurrentFigure(hFig, Type)
                 end
             end
         case 'Type3D'
+            % Update tab: Display
+            panel_display('UpdatePanel', hFig);
             % Only when figure changed (within the figure type)
             if ~isempty(hFig) && ~isequal(oldFigType, hFig)
                 panel_surface('CurrentFigureChanged_Callback');
@@ -1120,7 +1122,7 @@ function SetCurrentFigure(hFig, Type)
             end
         case 'TypeTF'
             % Only when figure changed (whatever the type of the figure is)
-            if ~isempty(hFig) && ~isequal(oldFigType, hFig)
+            if ~isempty(hFig) && (~isequal(oldFig, hFig) || ~isequal(oldFigType, hFig))
                 panel_display('CurrentFigureChanged_Callback', hFig);
             end
     end
