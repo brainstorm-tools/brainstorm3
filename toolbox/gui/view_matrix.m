@@ -46,7 +46,7 @@ end
 if (nargin < 2) || isempty(DisplayMode)
     DisplayMode = 'timeseries';
 end
-if iscell(sMat.Value) || isempty(sMat.Time)
+if (strcmpi(DisplayMode, 'timeseries') && isempty(sMat.Time))
     DisplayMode = 'table';
 end
 iDS = [];
@@ -72,10 +72,15 @@ else
     % Get signals and stderr from the file
     Value = sMat.Value;
     Std   = sMat.Std;
-    % Apply online filters
-    if (size(Value,2) > 50) && GlobalData.VisualizationFilters.FullSourcesEnabled
-        sfreq = 1 ./ (sMat.Time(2) - sMat.Time(1));
-        Value = bst_memory('FilterLoadedData', Value, sfreq);
+    % Display Value as table
+    if iscell(sMat.Value) || isempty(sMat.Time)
+        DisplayMode = 'table';
+    else
+        % Apply online filters
+        if (size(Value,2) > 50) && GlobalData.VisualizationFilters.FullSourcesEnabled
+            sfreq = 1 ./ (sMat.Time(2) - sMat.Time(1));
+            Value = bst_memory('FilterLoadedData', Value, sfreq);
+        end
     end
     StatInfo = [];
     Modality = [];
