@@ -32,14 +32,14 @@ function OutputFiles = bst_project_sources( ResultsFile, destSurfFile, isAbsolut
 % Authors: Francois Tadel, 2010-2016
 
 %% ===== PARSE INPUTS ======
+if (nargin < 5) || isempty(destStudyName) || ~ischar(destStudyName)
+    destStudyName = '';
+end
 if (nargin < 4) || isempty(isInteractive)
     isInteractive = 1;
 end
 if (nargin < 3) || isempty(isAbsoluteValues)
     isAbsoluteValues = 0;
-end
-if (nargin < 4) || isempty(destStudyName) || ~ischar(destStudyName)
-    destStudyName = '';
 end
 
 %% ===== GROUP BY SURFACES =====
